@@ -22,3 +22,7 @@ Bu depo **çeviri önizlemesidir**. Tam derlenebilir Android kaynak projesi veya
 ## Lisans
 
 Orijinal proje Escosis/WristMirror, Apache-2.0 lisansı altında yayımlanmıştır. [LICENSE](LICENSE) ve [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) korunmaktadır. Yerelleştirme katkıları da Apache-2.0 lisansı altında sunulur.
+
+## Uygulama içi dil seçimi
+
+[EN/TR dil seçimi önizlemesi](localization/multilingual/) — İngilizceleştirilmiş 1.2.1 kaynaklarına uygulanabilir arayüz yaması; 86 Türkçe metin, kalıcı dil tercihi ve işlem sırasında dil değişikliği engeli. Tam uygulama derlemesi ve cihaz testi henüz yapılmadı.

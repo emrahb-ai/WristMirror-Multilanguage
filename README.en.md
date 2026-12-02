@@ -20,3 +20,7 @@ This repository contains localization resources and catalogs only, not a complet
 ## License
 
 Original project by Escosis. The upstream [Apache-2.0 license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) are retained. Localization contributions are provided under Apache-2.0.
+
+## In-app language selection
+
+[EN/TR language preview](localization/multilingual/) — integration code for the English-localized 1.2.1 source tree, with 86 Turkish labels and persistent language preference. Android build and device testing remain pending.
