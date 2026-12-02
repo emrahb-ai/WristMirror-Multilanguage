@@ -17,6 +17,10 @@ En güncel APK: [GitHub Releases](https://github.com/emrahb-ai/WristMirror-TR/re
 
 Cihaz, firmware ve HWT içeriğine göre uyumluluk farklılık gösterebilir. Yalnızca kullanım yetkiniz bulunan kadranları kullanın. İşlemin sonucunu saat üzerinde doğrulayın.
 
+## Firmware 6.1 ve sonrası – uyumluluk notu
+
+Firmware 6.1 ve sonraki sürümlerde doğrudan HWT kurulumu, cihaz modeline ve yazılım sürümüne bağlı olarak farklı davranabilir. Proje sahibinin kendi Huawei Watch GT 6 Pro testinde mevcut bir kadranın değiştirilmesi başarılı olmuştur. Bu gözlem, tüm cihazlarda veya tüm 6.1 ve sonraki firmware sürümlerinde aynı sonucun alınacağını garanti etmez. Doğrudan kurulum ile mevcut kadranı değiştirme farklı işlemlerdir; aktarımın tamamlanması tek başına kurulumun başarılı olduğunu göstermez. Sonucu saat üzerinde doğrulayın.
+
 ## Derleme
 
 Android SDK (projedeki SDK/Build Tools sürümleri: 37 / 37.0.0), uyumlu JDK ve Gradle Wrapper gerekir. SDK konumunu Android Studio veya yerel `local.properties` dosyası ile ayarlayın.
