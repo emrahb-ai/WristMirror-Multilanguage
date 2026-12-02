@@ -1,28 +1,31 @@
-# WristMirror — Türkçe & English Localization
+# WristMirror-TR
 
-[English README](README.en.md) · [Orijinal proje / Upstream](https://github.com/Escosis/WristMirror)
+[English](README.en.md) · [Orijinal proje](https://github.com/Escosis/WristMirror) · [Orijinal Çince belge](README.upstream.zh.md)
 
-WristMirror 1.2.1 için bağımsız Türkçe ve İngilizce yerelleştirme önizlemesi. Bu çalışma orijinal geliştiricinin resmî yayını değildir.
+WristMirror 1.2.1 tabanlı, bağımsız Türkçe ve İngilizce yerelleştirilmiş Android uygulaması. Huawei veya orijinal WristMirror geliştiricisinin resmî yayını değildir.
 
-## Dil kaynakları
+## İndir
 
-| Dil | Metin kataloğu | Android XML kaynakları |
-| --- | --- | --- |
-| Türkçe | [266 çeviri](translations.tsv) | [values-tr](app/src/main/res/values-tr/) |
-| English | [110 çeviri](localization/en/translations.tsv) | [values-en](app/src/main/res/values-en/) |
+En güncel APK: [GitHub Releases](https://github.com/emrahb-ai/WristMirror-TR/releases/latest).
 
-## Firmware 6.1 uyumluluk notu
+## Özellikler
 
-Firmware 6.1 ve sonraki sürümlerde doğrudan HWT yükleme davranışı cihaz ve yazılım sürümüne göre değişebilir. Proje sahibinin bildirimine göre mevcut kadranın değiştirilmesine ilişkin işlev kendi testinde başarılı olmuştur. Bu sonuç bağımsız olarak doğrulanmamıştır; tüm 6.1 veya daha yeni firmware sürümlerinde geçerli bir çözüm garantisi değildir. Aktarımın tamamlanması, saatin kadranı kabul ettiğinin kanıtı değildir. Yalnızca kullanım yetkiniz bulunan içerikleri kullanın ve cihazın desteklediği kurulum koşullarına uyun.
+- Uygulama içinden Türkçe / English dil seçimi.
+- Kadran ekranında yerelleştirilmiş dosya bilgileri, açıklamalar ve işlem düğmeleri.
+- Bu deponun GitHub Releases bölümünden güncelleme denetimi.
+- Orijinal uygulamanın cihaz bağlantısı ve kadran yönetimi işlevleri.
 
-## Durum
+Cihaz, firmware ve HWT içeriğine göre uyumluluk farklılık gösterebilir. Yalnızca kullanım yetkiniz bulunan kadranları kullanın. İşlemin sonucunu saat üzerinde doğrulayın.
 
-Bu depo **çeviri önizlemesidir**. Tam derlenebilir Android kaynak projesi veya APK içermez. XML kaynakları tek başına tüm arayüzü yerelleştirmez. İlk kullanım açıklaması ve bazı çalışma zamanı metinleri eksiktir. Derleme ve cihaz testi yapılmamıştır. Uygulama protokolü, imza veya yetkilendirme mekanizmaları değiştirilmemiştir.
+## Derleme
 
-## Lisans
+Android SDK (projedeki SDK/Build Tools sürümleri: 37 / 37.0.0), uyumlu JDK ve Gradle Wrapper gerekir. SDK konumunu Android Studio veya yerel `local.properties` dosyası ile ayarlayın.
 
-Orijinal proje Escosis/WristMirror, Apache-2.0 lisansı altında yayımlanmıştır. [LICENSE](LICENSE) ve [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) korunmaktadır. Yerelleştirme katkıları da Apache-2.0 lisansı altında sunulur.
+Windows: `gradlew.bat assembleDebug`  
+Linux/macOS: `./gradlew assembleDebug`
 
-## Uygulama içi dil seçimi
+İlk dağıtım, proje sahibinin test ettiği 1.2.1 debug derlemesidir. Gelecekteki güncellemeler aynı uygulama kimliği ve imzalama sertifikası ile hazırlanmalıdır. Kaynak paketinde özel imzalama anahtarı bulunmaz.
 
-[EN/TR dil seçimi önizlemesi](localization/multilingual/) — İngilizceleştirilmiş 1.2.1 kaynaklarına uygulanabilir arayüz yaması; 86 Türkçe metin, kalıcı dil tercihi ve işlem sırasında dil değişikliği engeli. Tam uygulama derlemesi ve cihaz testi henüz yapılmadı.
+## Lisans ve katkılar
+
+Orijinal proje: [Escosis/WristMirror](https://github.com/Escosis/WristMirror), Apache-2.0. Bu bağımsız sürümde yerelleştirme, dil seçimi ve güncelleme kaynağı değiştirilmiştir. Orijinal telif ve üçüncü taraf bildirimleri [LICENSE](LICENSE) ve [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyalarında korunmuştur. Orijinal değişiklik geçmişi: [CHANGELOG.md](CHANGELOG.md).
