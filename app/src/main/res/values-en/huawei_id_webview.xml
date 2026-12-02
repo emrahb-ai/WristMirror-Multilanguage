@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Get Huawei ID</string>
+    <string name="huawei_id_web_close">Close</string>
+    <string name="huawei_id_web_instruction">Sign in to retrieve your Huawei ID automatically. The page will close and its website data will be cleared.</string>
+    <string name="huawei_id_web_no_download">This sign-in page does not download files. Sign in and wait for your Huawei ID to appear.</string>
+    <string name="huawei_id_web_navigation_blocked">Navigation to an external app or unofficial Huawei page was blocked. Close and retry or enter your Huawei ID manually.</string>
+    <string name="huawei_id_web_tls_error">The website certificate could not be verified. The connection was blocked. Try again later.</string>
+    <string name="huawei_id_web_load_error">Unable to load the sign-in page. Close and retry or enter your Huawei ID manually.</string>
+    <string name="huawei_id_web_clearing">Closing the sign-in page and clearing website data…</string>
+</resources>

@@ -1,0 +1,110 @@
+腕镜	WristMirror
+经典蓝牙	Classic Bluetooth
+低功耗蓝牙	Bluetooth Low Energy
+地址未提供	Address unavailable
+类型未确认	Type unconfirmed
+趣味贴纸	Fun stickers
+相册表盘	Photo watch face
+视频表盘	Video watch face
+万花筒表盘	Kaleidoscope watch face
+穿戴表盘	Wearable watch face
+表盘 $id	Watch face $id
+未提供	Not available
+取消	Cancel
+尚未连接	Not connected
+搜索设备，输入华为 ID 后连接	Search for a device and enter your Huawei ID to connect
+未知	Unknown
+请在手表确认配对，输入手表显示的配对码	Confirm pairing on the watch and enter the pairing code shown on it
+手表连接	Watch connection
+本机蓝牙连接和表盘传输	Local Bluetooth connection and watch face transfer
+一键获取华为 ID	Get Huawei ID
+关闭	Close
+请自行登录，将自动获取华为 ID，关闭并清理网站数据。	Sign in to retrieve your Huawei ID automatically. The page will close and its website data will be cleared.
+此登录页不下载文件。请登录后等待华为 ID 回填。	This sign-in page does not download files. Sign in and wait for your Huawei ID to appear.
+已阻止非华为官方页面或外部应用跳转，可关闭后重试或手动填写华为 ID。	Navigation to an external app or unofficial Huawei page was blocked. Close and retry or enter your Huawei ID manually.
+网站证书校验未通过，已阻止连接。请稍后重试。	The website certificate could not be verified. The connection was blocked. Try again later.
+登录页面暂时无法加载，请关闭后重试，或手动填写华为 ID。	Unable to load the sign-in page. Close and retry or enter your Huawei ID manually.
+正在关闭登录页并清理本次网站数据…	Closing the sign-in page and clearing website data…
+关于	About
+返回	Back
+腕镜应用图标	WristMirror app icon
+版本未知	Unknown version
+项目仓库	Project repository
+打开链接失败	Unable to open link
+主页	Home
+设备	Devices
+表盘	Watch faces
+设置	Settings
+关闭提示	Dismiss message
+准备 HWT 文件	Prepare HWT file
+替换表盘	Replace watch face
+删除表盘	Delete watch face
+安装表盘	Install watch face
+启用表盘	Apply watch face
+操作状态	Operation status
+操作进行中，请保持连接并等待。	Operation in progress. Keep the connection active and wait.
+手表请求配对码	Watch requests a pairing code
+输入手表显示的 PIN	Enter the PIN shown on the watch
+配对码已提交，等待手表响应。	Pairing code submitted. Waiting for the watch.
+请输入手表上显示的配对码。	Enter the pairing code displayed on your watch.
+取消连接	Cancel connection
+提交配对码	Submit pairing code
+正在刷新表盘列表，请稍候	Refreshing watch face list. Please wait.
+HWT 文件：未选择	HWT file: Not selected
+HWT 文件：	HWT file: 
+文件信息	File information
+全部表盘（${state.faces.size}）	All watch faces (${state.faces.size})
+已读取的表盘（${state.faces.size}）	Retrieved watch faces (${state.faces.size})
+表盘列表	Watch face list
+正在读取表盘	Retrieving watch faces
+手表返回了空列表	The watch returned an empty list
+尚未读取到表盘	No watch faces retrieved yet
+请重新连接手表后刷新列表。	Reconnect the watch and refresh the list.
+正在等待手表返回表盘列表。	Waiting for the watch face list.
+可选择 HWT 文件，尝试直接安装表盘。	Select an HWT file to try direct installation.
+点击刷新，等待手表返回表盘列表。	Tap Refresh and wait for the watch face list.
+请先前往设备页连接手表。	Connect your watch on the Devices page first.
+正在使用	In use
+表盘信息	Watch face information
+版本	Version
+手表未提供	Not provided by watch
+类型	Type
+展开箭头	Expand arrow
+收起	Collapse
+展开	Expand
+名称	Name
+格式	Format
+大小	Size
+屏幕	Screen
+诊断	Diagnostics
+应用版本	App version
+已连接	Connected
+连接中	Connecting
+未连接	Disconnected
+未知名称设备	Unnamed device
+型号代码	Model code
+蓝牙地址	Bluetooth address
+序列号	Serial number
+固件版本	Firmware version
+表盘分辨率	Watch face resolution
+电量	Battery
+剩余内存	Available memory
+复制失败，请重试	Copy failed. Try again.
+已复制	Copied
+启动自动连接	Auto-connect on startup
+应用启动时连接上次成功连接的手表	Connect to the last successfully connected watch on startup
+主题	Theme
+选择应用外观	Choose app appearance
+跟随系统	System default
+浅色	Light
+深色	Dark
+自动检查更新	Automatically check for updates
+应用启动时自动检查新版本	Check for new versions on startup
+检查更新	Check for updates
+当前版本 ${state.appVersion}	Current version ${state.appVersion}
+当前版本	Current version
+最新版本	Latest version
+运行日志	Diagnostic logs
+导出日志	Export logs
+通过系统文档保存器导出诊断记录	Export diagnostic records using the system file picker
+清空日志	Clear logs
