@@ -227,9 +227,9 @@ internal fun HuaweiIdDialog(
                 Spacer(Modifier.width(8.dp))
                 Badge(
                     text = when {
-                        presentation.dirty -> "Unsaved"
-                        presentation.configured -> "Saved"
-                        else -> "Not configured"
+                        presentation.dirty -> uiLabel("Unsaved")
+                        presentation.configured -> uiLabel("Saved")
+                        else -> uiLabel("Not configured")
                     },
                     highlighted = presentation.configured && !presentation.dirty,
                 )
@@ -237,7 +237,7 @@ internal fun HuaweiIdDialog(
             MiuixField(
                 value = presentedValue,
                 onValueChange = { if (isCurrent() && canEdit && !acquisition.busy) onValueChange(it) },
-                label = "Enter Huawei ID",
+                label = uiLabel("Enter Huawei ID"),
                 enabled = presentation.canEdit && !acquisition.busy,
                 retainOutlineWhenDisabled = true,
                 keyboardType = KeyboardType.Text,

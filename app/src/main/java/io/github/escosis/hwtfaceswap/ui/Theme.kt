@@ -8,6 +8,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import io.github.escosis.hwtfaceswap.ThemeMode
@@ -46,7 +48,8 @@ fun WanJingTheme(mode: ThemeMode, content: @Composable () -> Unit) {
             }
         }
     }
-    CompositionLocalProvider(LocalConfiguration provides themedConfiguration) {
+    val direction = if (LanguagePreference.current == AppLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr
+    CompositionLocalProvider(LocalConfiguration provides themedConfiguration, LocalLayoutDirection provides direction) {
         MiuixTheme(controller = controller, content = content)
     }
 }

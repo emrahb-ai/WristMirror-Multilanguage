@@ -88,7 +88,7 @@ private fun WatchRequestedPinDialog(state: AppUiState, actions: AppActions) {
                 onValueChange = { value ->
                     if (value.length <= 16 && value.all { it in '0'..'9' }) pin = value
                 },
-                label = "Enter the PIN shown on the watch",
+                label = uiLabel("Enter the PIN shown on the watch"),
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 enabled = !submitted,

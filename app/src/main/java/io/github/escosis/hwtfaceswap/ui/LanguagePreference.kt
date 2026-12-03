@@ -26,7 +26,10 @@ internal object LanguagePreference {
         private set
 
     fun initialize(context: Context) {
-        current = AppLanguage.fromCode(context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null))
+        val stored = context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null)
+        val systemLocale = java.util.Locale.getDefault()
+        val systemLanguage = if (systemLocale.language == "zh") "zh-CN" else systemLocale.language
+        current = AppLanguage.fromCode(stored ?: systemLanguage)
     }
 
     fun save(context: Context, language: AppLanguage): Boolean {
@@ -44,7 +47,7 @@ internal fun canChangeLanguage(state: AppUiState): Boolean =
 
 /** Presentation strings only. Never use for resource IDs, protocol state or input data. */
 internal fun uiLabel(english: String): String =
-    if (LanguagePreference.current == AppLanguage.TURKISH) turkishLabels[english] ?: english
+    extraUiLabel(english) ?: if (LanguagePreference.current == AppLanguage.TURKISH) turkishLabels[english] ?: english
     else additionalLabel(english) ?: english
 
 private val turkishLabels = mapOf(

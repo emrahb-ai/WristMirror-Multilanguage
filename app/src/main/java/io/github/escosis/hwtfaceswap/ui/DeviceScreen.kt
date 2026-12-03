@@ -881,7 +881,7 @@ private fun DiscoveryDialog(
                 MiuixField(
                     value = presentation.query,
                     onValueChange = onQueryChange,
-                    label = "Device name or Bluetooth address",
+                    label = uiLabel("Device name or Bluetooth address"),
                     leadingIcon = {
                         Icon(WatchIcons.Search, contentDescription = null, tint = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                     },
@@ -902,9 +902,9 @@ private fun DiscoveryDialog(
                     SectionCard {
                         Text(
                             when {
-                                filter.isNotBlank() && presentation.devices.isNotEmpty() -> "No matching devices"
-                                presentation.scanning -> "Searching for your watch"
-                                else -> "No devices found yet"
+                                filter.isNotBlank() && presentation.devices.isNotEmpty() -> uiLabel("No matching devices")
+                                presentation.scanning -> uiLabel("Searching for your watch")
+                                else -> uiLabel("No devices found yet")
                             },
                             style = MiuixTheme.textStyles.headline1,
                             fontWeight = FontWeight.Medium,
