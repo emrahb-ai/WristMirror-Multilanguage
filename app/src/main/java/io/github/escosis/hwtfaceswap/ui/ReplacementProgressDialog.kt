@@ -119,7 +119,7 @@ internal fun ReplacementProgressDialog(state: AppUiState, actions: AppActions) {
                     Text(operationDialogTitle(info), style = MiuixTheme.textStyles.title4, fontWeight = FontWeight.Medium)
                     if (info.title.isNotBlank()) Text(info.title.uiText(), style = MiuixTheme.textStyles.body1, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if ((info.operation.kind == "replacement" || info.operation.kind == "direct_install") && info.fileName.isNotBlank()) Text(
-                        "HWT file: ${info.fileName.uiText()}", style = MiuixTheme.textStyles.body2,
+                        "${faceLabel("HWT file: ")}${info.fileName.uiText()}", style = MiuixTheme.textStyles.body2,
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )

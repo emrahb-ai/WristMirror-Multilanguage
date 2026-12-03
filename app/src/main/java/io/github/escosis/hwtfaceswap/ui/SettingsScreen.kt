@@ -133,7 +133,7 @@ internal fun SettingsScreen(
                     )
                     ArrowPreference(
                         title = uiLabel("Check for updates"),
-                        summary = state.updateMessage.ifBlank { "${uiLabel("Current version")} ${state.appVersion}" },
+                        summary = localizedUpdateStatus(state.updateMessage).ifBlank { "${uiLabel("Current version")} ${state.appVersion}" },
                         startAction = { PreferenceIcon(R.drawable.ic_round_system_update_alt) },
                         enabled = !state.introductionPending && !state.checkingUpdate,
                         onClick = { if(normalSettingsAllowed() && !latestState.checkingUpdate) latestActions.checkUpdates() },

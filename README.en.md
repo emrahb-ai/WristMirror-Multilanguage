@@ -6,6 +6,8 @@ An independent Turkish/English localization of WristMirror 1.2.1 for Android, no
 
 Download: [GitHub Releases](https://github.com/emrahb-ai/WristMirror-TR/releases/latest).
 
+Multilingual 1.2.2 development candidate: [scope and release gates](MULTILINGUAL.md). This branch is not a stable APK release yet.
+
 Features include in-app language selection, localized watch-face information and controls, and update checks against this repository. Device compatibility depends on the model, firmware and HWT content. Only use content you are authorized to use and verify the result on the watch.
 
 ## Firmware 6.1 and later – compatibility note

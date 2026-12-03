@@ -8,6 +8,10 @@ WristMirror 1.2.1 tabanlı, bağımsız Türkçe ve İngilizce yerelleştirilmi�
 
 En güncel APK: [GitHub Releases](https://github.com/emrahb-ai/WristMirror-TR/releases/latest).
 
+## Çok dilli geliştirme (1.2.2)
+
+16 dil destekli geliştirme adayının kapsamı ve yayın öncesi kontrol listesi: [MULTILINGUAL.md](MULTILINGUAL.md). Bu dal henüz kararlı APK yayını değildir.
+
 ## Özellikler
 
 - Uygulama içinden Türkçe / English dil seçimi.

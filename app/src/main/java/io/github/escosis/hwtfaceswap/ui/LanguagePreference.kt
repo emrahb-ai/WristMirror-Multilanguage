@@ -28,7 +28,11 @@ internal object LanguagePreference {
     fun initialize(context: Context) {
         val stored = context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null)
         val systemLocale = java.util.Locale.getDefault()
-        val systemLanguage = if (systemLocale.language == "zh") "zh-CN" else systemLocale.language
+        val systemLanguage = when (systemLocale.language) {
+            "zh" -> "zh-CN"
+            "in" -> "id"
+            else -> systemLocale.language
+        }
         current = AppLanguage.fromCode(stored ?: systemLanguage)
     }
 
