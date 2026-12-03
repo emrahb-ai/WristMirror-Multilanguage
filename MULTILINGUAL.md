@@ -1,4 +1,4 @@
-# WristMirror 1.2.2 multilingual development candidate
+# WristMirror Multilingual 1.2.2
 
 ## Languages
 
@@ -14,16 +14,19 @@ English, Turkish, German, French, Spanish, Italian, Portuguese (European), Russi
 - Existing stored language settings are retained. First-time setup selects a supported system language or English.
 - Version name 1.2.2 (version code 10202).
 
-## Remaining release gates
+## Verification and limitations
 
-This is a development candidate, not a published or fully verified release. Catalog key coverage is not complete application-wide localization. Some runtime/diagnostic text, descriptions, prompts and device-supplied strings still fall back to English; the runtime text inventory and native-speaker review are not complete. No protocol, authentication, transfer or update-repository policy changes are intended. The Android build, install-over-1.2.1 signing compatibility, language switching, Arabic direction and actual-device operation tests have not been performed in this environment.
+The project owner reports successfully building and testing the v1.2.2 debug APK on their device. The supplied APK passed ZIP integrity checking and its embedded signing certificate matches that of the supplied v1.2.1 APK (whose SHA-256 matches the previous GitHub release). These checks are not a substitute for full Android signature verification or tests on every device and locale.
 
-Build on the original build machine using its original debug signing key (or the exact same signing certificate as the published APK). Do not uninstall the existing app to hide a signing mismatch. Publish only after the APK is verified and the remaining localization and device tests pass. Keep the existing v1.2.1 release available.
+Catalog key coverage is not complete application-wide localization. Some runtime/diagnostic text, descriptions, prompts and device-supplied strings may remain in English. Native-speaker review and exhaustive UI/RTL tests are not complete. No protocol, authentication, transfer or update-repository policy changes are intended.
+
+The supplied APK SHA-256 is `e6e775ea6cf8881bbb91d23b41897f16910926f360738464a6dfeae71d2002c1`. Future in-place updates require the same application ID and signing certificate.
+
+## Build
 
 ```powershell
-git clone --branch feature/multilingual-de-fr-es https://github.com/emrahb-ai/WristMirror-TR.git C:\WristMirror-1.2.2
-cd C:\WristMirror-1.2.2
+git clone https://github.com/emrahb-ai/WristMirror-TR.git C:\WristMirror-Multilingual
+cd C:\WristMirror-Multilingual
 Copy-Item C:\WristMirror-main\local.properties .\local.properties
 .\gradlew.bat assembleDebug
-adb install -r .\app\build\outputs\apk\debug\app-debug.apk
 ```
