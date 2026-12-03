@@ -6,7 +6,7 @@ An independent Android localization of WristMirror 1.2.1 with **16 in-app langua
 
 ## Download
 
-[GitHub Releases — APK and SHA-256](https://github.com/emrahb-ai/WristMirror-TR/releases)
+[GitHub Releases — APK and SHA-256](https://github.com/emrahb-ai/WristMirror-Multilanguage/releases)
 
 ## Multilingual — 16 languages
 
@@ -22,7 +22,7 @@ Select a language under Settings → App language. On first use, a supported sys
 - Right-to-left (RTL) Compose layout direction for Arabic.
 - Update checks against this repository's GitHub Releases; existing device connection and watch-face management functionality is retained.
 
-The project owner reports successfully building and testing the 1.2.2 debug APK on their device. Some runtime/diagnostic messages may still be in English; Huawei controls the language of its own sign-in website. Independent native-speaker review and comprehensive device testing across all languages have not been completed. See [MULTILINGUAL.md](MULTILINGUAL.md).
+The project owner reports successfully building and testing the 1.2.2 debug APK on their device. After the repository rename, the update endpoints were aligned with the new repository; the release APK should be rebuilt from these sources. Some runtime/diagnostic messages may still be in English; Huawei controls the language of its own sign-in website. Independent native-speaker review and comprehensive device testing across all languages have not been completed. See [MULTILINGUAL.md](MULTILINGUAL.md).
 
 Compatibility depends on the device, firmware and HWT content. Only use content you are authorized to use and verify the result on the watch.
 

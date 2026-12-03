@@ -20,12 +20,12 @@ The project owner reports successfully building and testing the v1.2.2 debug APK
 
 Catalog key coverage is not complete application-wide localization. Some runtime/diagnostic text, descriptions, prompts and device-supplied strings may remain in English. Native-speaker review and exhaustive UI/RTL tests are not complete. No protocol, authentication, transfer or update-repository policy changes are intended.
 
-The supplied APK SHA-256 is `e6e775ea6cf8881bbb91d23b41897f16910926f360738464a6dfeae71d2002c1`. Future in-place updates require the same application ID and signing certificate.
+The pre-rename test APK SHA-256 is `e6e775ea6cf8881bbb91d23b41897f16910926f360738464a6dfeae71d2002c1`. After the repository rename, the updater's exact URL and release-path checks were aligned with the new repository. Rebuild and verify the final APK before publishing; the pre-rename APK uses the old endpoint. Future in-place updates require the same application ID and signing certificate.
 
 ## Build
 
 ```powershell
-git clone https://github.com/emrahb-ai/WristMirror-TR.git C:\WristMirror-Multilingual
+git clone https://github.com/emrahb-ai/WristMirror-Multilanguage.git C:\WristMirror-Multilingual
 cd C:\WristMirror-Multilingual
 Copy-Item C:\WristMirror-main\local.properties .\local.properties
 .\gradlew.bat assembleDebug

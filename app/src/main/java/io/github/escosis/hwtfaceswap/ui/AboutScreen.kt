@@ -107,7 +107,7 @@ internal fun AboutScreen(onBack: () -> Unit) {
             ) {
                 ArrowPreference(
                     title = uiLabel("Project repository"),
-                    summary = "emrahb-ai/WristMirror-TR",
+                    summary = "emrahb-ai/WristMirror-Multilanguage",
                     startAction = {
                         Icon(
                             painter = painterResource(R.drawable.ic_github_mono),

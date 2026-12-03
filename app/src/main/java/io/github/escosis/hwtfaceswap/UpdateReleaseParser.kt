@@ -66,12 +66,12 @@ internal object UpdateReleaseParser {
 
     private fun isSafeReleaseUrl(value: String, tagName: String): Boolean {
         val uri = safeGithubUri(value) ?: return false
-        return uri.rawPath == "/emrahb-ai/WristMirror-TR/releases/tag/$tagName"
+        return uri.rawPath == "/emrahb-ai/WristMirror-Multilanguage/releases/tag/$tagName"
     }
 
     private fun isSafeDownloadUrl(value: String, tagName: String, name: String): Boolean {
         val uri = safeGithubUri(value) ?: return false
-        val prefix = "/emrahb-ai/WristMirror-TR/releases/download/$tagName/"
+        val prefix = "/emrahb-ai/WristMirror-Multilanguage/releases/download/$tagName/"
         val rawPath = uri.rawPath ?: return false
         if (!rawPath.startsWith(prefix)) return false
         val rawName = rawPath.removePrefix(prefix)

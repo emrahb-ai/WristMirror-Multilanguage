@@ -30,8 +30,8 @@ sealed class UpdateResult {
 }
 
 object UpdateChecker {
-    const val REPOSITORY_URL = "https://github.com/emrahb-ai/WristMirror-TR"
-    const val RELEASES_URL = "https://api.github.com/repos/emrahb-ai/WristMirror-TR/releases/latest"
+    const val REPOSITORY_URL = "https://github.com/emrahb-ai/WristMirror-Multilanguage"
+    const val RELEASES_URL = "https://api.github.com/repos/emrahb-ai/WristMirror-Multilanguage/releases/latest"
     private const val TIMEOUT_MS = 15_000
 
     /** 阻塞检查，调用者应放在 IO 协程；连接、响应头和响应体共用十五秒预算。 */

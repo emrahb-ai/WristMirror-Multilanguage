@@ -6,7 +6,7 @@ WristMirror 1.2.1 tabanlı, **16 dil seçenekli** bağımsız Android uygulamas�
 
 ## İndir
 
-[GitHub Releases — APK ve SHA-256](https://github.com/emrahb-ai/WristMirror-TR/releases)
+[GitHub Releases — APK ve SHA-256](https://github.com/emrahb-ai/WristMirror-Multilanguage/releases)
 
 ## Multilingual — 16 dil
 
@@ -22,7 +22,7 @@ Ayarlar → Uygulama dili bölümünden dil seçebilirsiniz. İlk kullanımda de
 - Arapça için Compose sağdan sola (RTL) arayüz yönü.
 - Bu deponun GitHub Releases bölümünden güncelleme denetimi; mevcut cihaz bağlantısı ve kadran yönetimi işlevleri korunur.
 
-Proje sahibi v1.2.2 debug derlemesini derleyip cihazında test ettiğini ve sağlıklı çalıştığını bildirmiştir. Bazı çalışma zamanı/diagnostik metinleri İngilizce kalabilir; Huawei'nin kendi giriş sayfasının dili Huawei tarafından belirlenir. Tüm dillerde bağımsız ana dil incelemesi ve kapsamlı cihaz testi yapılmamıştır. Ayrıntılar: [MULTILINGUAL.md](MULTILINGUAL.md).
+Proje sahibi v1.2.2 debug derlemesini derleyip cihazında test ettiğini ve sağlıklı çalıştığını bildirmiştir. Depo adı değiştikten sonra güncelleme adresleri yeni depoya uyarlanmıştır; yayımlanacak APK bu son kaynaklardan yeniden derlenmelidir. Bazı çalışma zamanı/diagnostik metinleri İngilizce kalabilir; Huawei'nin kendi giriş sayfasının dili Huawei tarafından belirlenir. Tüm dillerde bağımsız ana dil incelemesi ve kapsamlı cihaz testi yapılmamıştır. Ayrıntılar: [MULTILINGUAL.md](MULTILINGUAL.md).
 
 Cihaz, firmware ve HWT içeriğine göre uyumluluk farklılık gösterebilir. Yalnızca kullanım yetkiniz bulunan kadranları kullanın. İşlemin sonucunu saat üzerinde doğrulayın.
 
