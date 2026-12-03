@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Dapatkan Huawei ID</string>
+    <string name="huawei_id_web_close">Tutup</string>
+    <string name="huawei_id_web_instruction">Masuk untuk mengambil Huawei ID secara otomatis. Halaman akan ditutup dan data situsnya dihapus.</string>
+    <string name="huawei_id_web_no_download">Halaman masuk ini tidak mengunduh berkas. Masuk dan tunggu Huawei ID muncul.</string>
+    <string name="huawei_id_web_navigation_blocked">Navigasi ke aplikasi eksternal atau halaman Huawei tidak resmi diblokir. Tutup dan coba lagi atau masukkan Huawei ID secara manual.</string>
+    <string name="huawei_id_web_tls_error">Sertifikat situs tidak dapat diverifikasi. Koneksi diblokir. Coba lagi nanti.</string>
+    <string name="huawei_id_web_load_error">Tidak dapat memuat halaman masuk. Tutup dan coba lagi atau masukkan Huawei ID secara manual.</string>
+    <string name="huawei_id_web_clearing">Menutup halaman masuk dan menghapus data situs…</string>
+    <string name="connection_channel_name">Koneksi jam</string>
+    <string name="connection_channel_description">Koneksi Bluetooth lokal dan transfer tampilan jam</string>
+</resources>

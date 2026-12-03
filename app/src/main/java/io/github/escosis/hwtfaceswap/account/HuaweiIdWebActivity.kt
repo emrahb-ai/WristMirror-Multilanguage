@@ -45,6 +45,9 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import io.github.escosis.hwtfaceswap.ThemeMode
 import io.github.escosis.hwtfaceswap.ui.HuaweiIdWebHeader
+import io.github.escosis.hwtfaceswap.ui.AppLanguage
+import io.github.escosis.hwtfaceswap.ui.LanguagePreference
+import androidx.compose.ui.unit.LayoutDirection
 import io.github.escosis.hwtfaceswap.ui.WanJingTheme
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.core.view.ViewCompat
@@ -58,14 +61,25 @@ class HuaweiIdWebActivity : ComponentActivity() {
         const val EXTRA_REQUEST = "huawei_id_request"
         const val EXTRA_ERROR = "huawei_id_status"
         private const val EXTRA_THEME = "huawei_id_theme"
+        private const val EXTRA_LANGUAGE = "huawei_id_language"
         fun launchIntent(context: Context, token: String): Intent {
             val owner = requireNotNull(HuaweiIdWebSession.owner(token))
             return Intent(context, HuaweiIdWebActivity::class.java)
                 .putExtra(EXTRA_REQUEST, token)
+                .putExtra(EXTRA_LANGUAGE, LanguagePreference.current.code)
                 .putExtra(EXTRA_THEME, context.getSharedPreferences("ui", Context.MODE_PRIVATE).getString("theme", "SYSTEM"))
                 .putExtras(Bundle().apply { putBinder(HuaweiIdWebOwner.EXTRA, owner) })
         }
     }
+
+    // Only the native chrome is localized. No credentials or WebView settings are changed.
+    private val displayLanguage by lazy { AppLanguage.fromCode(intent.getStringExtra(EXTRA_LANGUAGE)) }
+    private val localizedContext by lazy {
+        val config = android.content.res.Configuration(resources.configuration)
+        config.setLocale(java.util.Locale.forLanguageTag(displayLanguage.code))
+        createConfigurationContext(config)
+    }
+    private fun webString(id: Int): String = localizedContext.getString(id)
 
     private val handler = Handler(Looper.getMainLooper())
     private var browser: WebView? = null
@@ -140,17 +154,17 @@ class HuaweiIdWebActivity : ComponentActivity() {
             isSaveEnabled = false
         }
         val mode = ThemeMode.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_THEME) } ?: ThemeMode.SYSTEM
-        statusText = getString(R.string.huawei_id_web_instruction)
+        statusText = webString(R.string.huawei_id_web_instruction)
         content.addView(ComposeView(this).apply {
             isSaveEnabled = false
             isSaveFromParentEnabled = false
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                WanJingTheme(mode) {
+                WanJingTheme(mode, directionOverride = if (displayLanguage == AppLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr) {
                     val background = MiuixTheme.colorScheme.surface
                     SideEffect { content.setBackgroundColor(background.toArgb()) }
-                    HuaweiIdWebHeader(hint = statusText, onClose = { end(null, "CANCELLED") })
+                    HuaweiIdWebHeader(hint = statusText, title = webString(R.string.huawei_id_web_title), closeDescription = webString(R.string.huawei_id_web_close), onClose = { end(null, "CANCELLED") })
                 }
             }
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -188,7 +202,7 @@ class HuaweiIdWebActivity : ComponentActivity() {
             mediaPlaybackRequiresUserGesture = true
             safeBrowsingEnabled = true
         }
-        web.setDownloadListener { _, _, _, _, _ -> if (!ending) statusText = getString(R.string.huawei_id_web_no_download) }
+        web.setDownloadListener { _, _, _, _, _ -> if (!ending) statusText = webString(R.string.huawei_id_web_no_download) }
         web.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean = true
             override fun onPermissionRequest(request: PermissionRequest) { request.deny() }
@@ -200,7 +214,7 @@ class HuaweiIdWebActivity : ComponentActivity() {
             private fun blocked(url: String?): Boolean {
                 if (ending) return true
                 if (HuaweiIdWebPolicy.allowsNavigation(url)) return false
-                statusText = getString(R.string.huawei_id_web_navigation_blocked)
+                statusText = webString(R.string.huawei_id_web_navigation_blocked)
                 return true
             }
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
@@ -214,15 +228,15 @@ class HuaweiIdWebActivity : ComponentActivity() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 if (ending) return
                 if (!HuaweiIdWebPolicy.allowsNavigation(url)) { view?.stopLoading(); return }
-                statusText = getString(R.string.huawei_id_web_instruction)
+                statusText = webString(R.string.huawei_id_web_instruction)
             }
             override fun onPageFinished(view: WebView?, url: String?) { if (!ending) captureId() }
             override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler, error: SslError?) {
-                handler.cancel(); if (!ending) statusText = getString(R.string.huawei_id_web_tls_error)
+                handler.cancel(); if (!ending) statusText = webString(R.string.huawei_id_web_tls_error)
             }
             override fun onReceivedHttpAuthRequest(view: WebView?, handler: HttpAuthHandler?, host: String?, realm: String?) { handler?.cancel() }
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
-                if (!ending && request?.isForMainFrame == true) statusText = getString(R.string.huawei_id_web_load_error)
+                if (!ending && request?.isForMainFrame == true) statusText = webString(R.string.huawei_id_web_load_error)
             }
             override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
                 end(null, "WEBVIEW_CLOSED"); return true
@@ -268,7 +282,7 @@ class HuaweiIdWebActivity : ComponentActivity() {
         browser = null
         // Refusal before WebView creation must not initialize/clear the default CookieManager or WebStorage.
         if (web == null) { finishResult(null, error); return }
-        if (::content.isInitialized) statusText = getString(R.string.huawei_id_web_clearing)
+        if (::content.isInitialized) statusText = webString(R.string.huawei_id_web_clearing)
         web.visibility = View.GONE
         (web.parent as? ViewGroup)?.removeView(web)
         runCatching { web.stopLoading(); web.settings.javaScriptEnabled = false }

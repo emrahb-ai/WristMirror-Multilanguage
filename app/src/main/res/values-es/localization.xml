@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Obtener Huawei ID</string>
+    <string name="huawei_id_web_close">Cerrar</string>
+    <string name="huawei_id_web_instruction">Inicie sesión para recuperar automáticamente su Huawei ID. La página se cerrará y se borrarán sus datos del sitio.</string>
+    <string name="huawei_id_web_no_download">Esta página de inicio de sesión no descarga archivos. Inicie sesión y espere a que aparezca su Huawei ID.</string>
+    <string name="huawei_id_web_navigation_blocked">Se bloqueó la navegación a una aplicación externa o a una página de Huawei no oficial. Cierre y vuelva a intentarlo o introduzca su Huawei ID manualmente.</string>
+    <string name="huawei_id_web_tls_error">No se pudo verificar el certificado del sitio. Se bloqueó la conexión. Vuelva a intentarlo más tarde.</string>
+    <string name="huawei_id_web_load_error">No se pudo cargar la página de inicio de sesión. Cierre y vuelva a intentarlo o introduzca su Huawei ID manualmente.</string>
+    <string name="huawei_id_web_clearing">Cerrando la página de inicio de sesión y borrando los datos del sitio…</string>
+    <string name="connection_channel_name">Conexión del reloj</string>
+    <string name="connection_channel_description">Conexión Bluetooth local y transferencia de esferas</string>
+</resources>

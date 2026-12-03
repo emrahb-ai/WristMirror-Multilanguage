@@ -19,7 +19,7 @@ import top.yukonga.miuix.kmp.theme.ThemeController
 
 /** 使用参考项目相同的默认 Miuix 配色及外观配置覆盖。 */
 @Composable
-fun WanJingTheme(mode: ThemeMode, content: @Composable () -> Unit) {
+fun WanJingTheme(mode: ThemeMode, directionOverride: LayoutDirection? = null, content: @Composable () -> Unit) {
     val systemIsDark = isSystemInDarkTheme()
     val isDark = when (mode) {
         ThemeMode.LIGHT -> false
@@ -48,7 +48,7 @@ fun WanJingTheme(mode: ThemeMode, content: @Composable () -> Unit) {
             }
         }
     }
-    val direction = if (LanguagePreference.current == AppLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr
+    val direction = directionOverride ?: if (LanguagePreference.current == AppLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalConfiguration provides themedConfiguration, LocalLayoutDirection provides direction) {
         MiuixTheme(controller = controller, content = content)
     }

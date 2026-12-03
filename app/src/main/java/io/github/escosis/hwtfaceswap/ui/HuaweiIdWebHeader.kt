@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -25,7 +24,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /** The native host applies system/cutout insets once; navigation matches AboutScreen's TopAppBar slot. */
 @Composable
-internal fun HuaweiIdWebHeader(hint: String, onClose: () -> Unit) {
+internal fun HuaweiIdWebHeader(hint: String, title: String, closeDescription: String, onClose: () -> Unit) {
     val colors = MiuixTheme.colorScheme
     Column(Modifier.fillMaxWidth().background(colors.surface)) {
         Box(Modifier.fillMaxWidth().height(TopAppBarDefaults.CollapsedHeight)) {
@@ -35,13 +34,13 @@ internal fun HuaweiIdWebHeader(hint: String, onClose: () -> Unit) {
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_close),
-                    contentDescription = stringResource(R.string.huawei_id_web_close),
+                    contentDescription = closeDescription,
                     tint = colors.onSurface,
                     modifier = Modifier.size(24.dp),
                 )
             }
             Text(
-                text = stringResource(R.string.huawei_id_web_title),
+                text = title,
                 style = MiuixTheme.textStyles.title3,
                 fontWeight = FontWeight.Medium,
                 color = colors.onSurface,
@@ -56,7 +55,7 @@ internal fun HuaweiIdWebHeader(hint: String, onClose: () -> Unit) {
             style = MiuixTheme.textStyles.footnote1,
             color = colors.onSurfaceVariantSummary,
             textAlign = TextAlign.Center,
-            maxLines = 1,
+            maxLines = 4,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 8.dp),
         )

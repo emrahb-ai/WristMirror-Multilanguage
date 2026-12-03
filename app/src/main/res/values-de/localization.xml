@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Huawei ID abrufen</string>
+    <string name="huawei_id_web_close">Schließen</string>
+    <string name="huawei_id_web_instruction">Melden Sie sich an, um Ihre Huawei ID automatisch abzurufen. Die Seite wird geschlossen und ihre Websitedaten werden gelöscht.</string>
+    <string name="huawei_id_web_no_download">Diese Anmeldeseite lädt keine Dateien herunter. Melden Sie sich an und warten Sie auf Ihre Huawei ID.</string>
+    <string name="huawei_id_web_navigation_blocked">Die Weiterleitung zu einer externen App oder inoffiziellen Huawei-Seite wurde blockiert. Schließen Sie die Seite und versuchen Sie es erneut oder geben Sie Ihre Huawei ID manuell ein.</string>
+    <string name="huawei_id_web_tls_error">Das Website-Zertifikat konnte nicht überprüft werden. Die Verbindung wurde blockiert. Versuchen Sie es später erneut.</string>
+    <string name="huawei_id_web_load_error">Die Anmeldeseite konnte nicht geladen werden. Schließen Sie sie und versuchen Sie es erneut oder geben Sie Ihre Huawei ID manuell ein.</string>
+    <string name="huawei_id_web_clearing">Anmeldeseite wird geschlossen und Websitedaten werden gelöscht…</string>
+    <string name="connection_channel_name">Uhrenverbindung</string>
+    <string name="connection_channel_description">Lokale Bluetooth-Verbindung und Zifferblattübertragung</string>
+</resources>
