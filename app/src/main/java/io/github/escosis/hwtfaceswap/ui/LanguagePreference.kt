@@ -9,7 +9,8 @@ import io.github.escosis.hwtfaceswap.AppUiState
 internal enum class AppLanguage(val code: String, val displayName: String) {
     ENGLISH("en", "English"), TURKISH("tr", "Türkçe"),
     GERMAN("de", "Deutsch"), FRENCH("fr", "Français"), SPANISH("es", "Español"),
-    ITALIAN("it", "Italiano"), PORTUGUESE("pt", "Português"), RUSSIAN("ru", "Русский"), CHINESE("zh-CN", "简体中文");
+    ITALIAN("it", "Italiano"), PORTUGUESE("pt", "Português"), RUSSIAN("ru", "Русский"), CHINESE("zh-CN", "简体中文"),
+    POLISH("pl", "Polski"), DUTCH("nl", "Nederlands"), JAPANESE("ja", "日本語");
 
     companion object {
         fun fromCode(code: String?): AppLanguage = entries.firstOrNull { it.code == code } ?: ENGLISH
