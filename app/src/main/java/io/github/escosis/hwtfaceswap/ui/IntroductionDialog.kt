@@ -137,7 +137,7 @@ private fun IntroductionWindowOwner(
                 fontWeight = FontWeight.Medium,
                 color = MiuixTheme.colorScheme.onBackground,
             )
-            IntroductionContent.sections.forEach { section ->
+            localizedIntroductionSections().forEach { section ->
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         section.title,
