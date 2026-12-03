@@ -119,8 +119,8 @@ fun UpdateDialog(
                 color = MiuixTheme.colorScheme.onBackground,
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Current version: $currentVersion", style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onBackground)
-                Text("Latest version: ${info.version}", style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onBackground)
+                Text("${uiLabel("Current version")}: $currentVersion", style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onBackground)
+                Text("${uiLabel("Latest version")}: ${info.version}", style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onBackground)
             }
             Text(uiLabel("Visit the release page to view changes and download the APK."), style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onBackground)
             // 退出期间保留按钮外观；重复点击由同步 owner/request 守卫拒绝。

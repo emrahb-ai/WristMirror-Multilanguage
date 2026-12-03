@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">获取华为 ID</string>
+    <string name="huawei_id_web_close">关闭</string>
+    <string name="huawei_id_web_instruction">请登录以自动获取华为 ID。页面将关闭并清除网站数据。</string>
+    <string name="huawei_id_web_no_download">此登录页不下载文件。请登录后等待华为 ID 回填。</string>
+    <string name="huawei_id_web_navigation_blocked">已阻止跳转到外部应用或非华为官方页面。请关闭后重试或手动输入华为 ID。</string>
+    <string name="huawei_id_web_tls_error">网站证书校验未通过，连接已阻止。请稍后重试。</string>
+    <string name="huawei_id_web_load_error">无法加载登录页。请关闭后重试或手动输入华为 ID。</string>
+    <string name="huawei_id_web_clearing">正在关闭登录页并清除网站数据…</string>
+    <string name="connection_channel_name">手表连接</string>
+    <string name="connection_channel_description">本机蓝牙连接和表盘传输</string>
+</resources>

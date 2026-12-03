@@ -7,7 +7,11 @@ import androidx.compose.runtime.setValue
 import io.github.escosis.hwtfaceswap.AppUiState
 
 internal enum class AppLanguage(val code: String, val displayName: String) {
-    ENGLISH("en", "English"), TURKISH("tr", "Türkçe");
+    ENGLISH("en", "English"), TURKISH("tr", "Türkçe"),
+    GERMAN("de", "Deutsch"), FRENCH("fr", "Français"), SPANISH("es", "Español"),
+    ITALIAN("it", "Italiano"), PORTUGUESE("pt", "Português"), RUSSIAN("ru", "Русский"), CHINESE("zh-CN", "简体中文"),
+    POLISH("pl", "Polski"), DUTCH("nl", "Nederlands"), JAPANESE("ja", "日本語"),
+    KOREAN("ko", "한국어"), ARABIC("ar", "العربية"), INDONESIAN("id", "Bahasa Indonesia"), VIETNAMESE("vi", "Tiếng Việt");
 
     companion object {
         fun fromCode(code: String?): AppLanguage = entries.firstOrNull { it.code == code } ?: ENGLISH
@@ -22,7 +26,14 @@ internal object LanguagePreference {
         private set
 
     fun initialize(context: Context) {
-        current = AppLanguage.fromCode(context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null))
+        val stored = context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null)
+        val systemLocale = java.util.Locale.getDefault()
+        val systemLanguage = when (systemLocale.language) {
+            "zh" -> "zh-CN"
+            "in" -> "id"
+            else -> systemLocale.language
+        }
+        current = AppLanguage.fromCode(stored ?: systemLanguage)
     }
 
     fun save(context: Context, language: AppLanguage): Boolean {
@@ -40,7 +51,8 @@ internal fun canChangeLanguage(state: AppUiState): Boolean =
 
 /** Presentation strings only. Never use for resource IDs, protocol state or input data. */
 internal fun uiLabel(english: String): String =
-    if (LanguagePreference.current == AppLanguage.TURKISH) turkishLabels[english] ?: english else english
+    extraUiLabel(english) ?: if (LanguagePreference.current == AppLanguage.TURKISH) turkishLabels[english] ?: english
+    else additionalLabel(english) ?: english
 
 private val turkishLabels = mapOf(
     "A device is awaiting unpairing verification. Complete the check below first." to "Bir cihazın eşleştirme kaldırma doğrulaması bekleniyor. Önce aşağıdaki kontrolü tamamlayın.",

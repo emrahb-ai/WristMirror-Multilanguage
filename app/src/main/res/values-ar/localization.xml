@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">الحصول على Huawei ID</string>
+    <string name="huawei_id_web_close">إغلاق</string>
+    <string name="huawei_id_web_instruction">سجّل الدخول لاسترداد Huawei ID تلقائياً. ستُغلق الصفحة وتُمسح بيانات الموقع.</string>
+    <string name="huawei_id_web_no_download">لا تنزّل صفحة تسجيل الدخول هذه ملفات. سجّل الدخول وانتظر ظهور Huawei ID.</string>
+    <string name="huawei_id_web_navigation_blocked">تم حظر الانتقال إلى تطبيق خارجي أو صفحة Huawei غير رسمية. أغلق الصفحة وحاول مجدداً أو أدخل Huawei ID يدوياً.</string>
+    <string name="huawei_id_web_tls_error">تعذر التحقق من شهادة الموقع. تم حظر الاتصال. حاول مجدداً لاحقاً.</string>
+    <string name="huawei_id_web_load_error">تعذر تحميل صفحة تسجيل الدخول. أغلقها وحاول مجدداً أو أدخل Huawei ID يدوياً.</string>
+    <string name="huawei_id_web_clearing">جارٍ إغلاق صفحة تسجيل الدخول ومسح بيانات الموقع…</string>
+    <string name="connection_channel_name">اتصال الساعة</string>
+    <string name="connection_channel_description">اتصال Bluetooth محلي ونقل واجهات الساعة</string>
+</resources>

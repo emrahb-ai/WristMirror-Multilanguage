@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Получить Huawei ID</string>
+    <string name="huawei_id_web_close">Закрыть</string>
+    <string name="huawei_id_web_instruction">Войдите в аккаунт для автоматического получения Huawei ID. Страница закроется, а данные сайта будут удалены.</string>
+    <string name="huawei_id_web_no_download">Эта страница входа не загружает файлы. Войдите и дождитесь появления Huawei ID.</string>
+    <string name="huawei_id_web_navigation_blocked">Переход во внешнее приложение или на неофициальную страницу Huawei заблокирован. Закройте и повторите попытку или введите Huawei ID вручную.</string>
+    <string name="huawei_id_web_tls_error">Не удалось проверить сертификат сайта. Соединение заблокировано. Повторите попытку позже.</string>
+    <string name="huawei_id_web_load_error">Не удалось загрузить страницу входа. Закройте и повторите попытку или введите Huawei ID вручную.</string>
+    <string name="huawei_id_web_clearing">Закрытие страницы входа и удаление данных сайта…</string>
+    <string name="connection_channel_name">Подключение часов</string>
+    <string name="connection_channel_description">Локальное подключение Bluetooth и передача циферблатов</string>
+</resources>

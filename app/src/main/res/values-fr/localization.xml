@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Obtenir l\'identifiant Huawei</string>
+    <string name="huawei_id_web_close">Fermer</string>
+    <string name="huawei_id_web_instruction">Connectez-vous pour récupérer automatiquement votre identifiant Huawei. La page se fermera et ses données seront effacées.</string>
+    <string name="huawei_id_web_no_download">Cette page de connexion ne télécharge pas de fichiers. Connectez-vous et attendez que votre identifiant Huawei apparaisse.</string>
+    <string name="huawei_id_web_navigation_blocked">La navigation vers une application externe ou une page Huawei non officielle a été bloquée. Fermez et réessayez ou saisissez votre identifiant Huawei manuellement.</string>
+    <string name="huawei_id_web_tls_error">Le certificat du site n\'a pas pu être vérifié. La connexion a été bloquée. Réessayez plus tard.</string>
+    <string name="huawei_id_web_load_error">Impossible de charger la page de connexion. Fermez et réessayez ou saisissez votre identifiant Huawei manuellement.</string>
+    <string name="huawei_id_web_clearing">Fermeture de la page de connexion et effacement des données du site…</string>
+    <string name="connection_channel_name">Connexion à la montre</string>
+    <string name="connection_channel_description">Connexion Bluetooth locale et transfert de cadrans</string>
+</resources>

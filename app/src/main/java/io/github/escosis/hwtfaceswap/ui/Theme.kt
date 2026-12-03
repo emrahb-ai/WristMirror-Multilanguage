@@ -8,6 +8,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import io.github.escosis.hwtfaceswap.ThemeMode
@@ -17,7 +19,7 @@ import top.yukonga.miuix.kmp.theme.ThemeController
 
 /** 使用参考项目相同的默认 Miuix 配色及外观配置覆盖。 */
 @Composable
-fun WanJingTheme(mode: ThemeMode, content: @Composable () -> Unit) {
+fun WanJingTheme(mode: ThemeMode, directionOverride: LayoutDirection? = null, content: @Composable () -> Unit) {
     val systemIsDark = isSystemInDarkTheme()
     val isDark = when (mode) {
         ThemeMode.LIGHT -> false
@@ -46,7 +48,8 @@ fun WanJingTheme(mode: ThemeMode, content: @Composable () -> Unit) {
             }
         }
     }
-    CompositionLocalProvider(LocalConfiguration provides themedConfiguration) {
+    val direction = directionOverride ?: if (LanguagePreference.current == AppLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr
+    CompositionLocalProvider(LocalConfiguration provides themedConfiguration, LocalLayoutDirection provides direction) {
         MiuixTheme(controller = controller, content = content)
     }
 }

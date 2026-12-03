@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Lấy Huawei ID</string>
+    <string name="huawei_id_web_close">Đóng</string>
+    <string name="huawei_id_web_instruction">Đăng nhập để tự động lấy Huawei ID. Trang sẽ đóng và dữ liệu trang web sẽ được xóa.</string>
+    <string name="huawei_id_web_no_download">Trang đăng nhập này không tải tệp xuống. Hãy đăng nhập và chờ Huawei ID xuất hiện.</string>
+    <string name="huawei_id_web_navigation_blocked">Đã chặn chuyển đến ứng dụng bên ngoài hoặc trang Huawei không chính thức. Đóng và thử lại hoặc nhập Huawei ID thủ công.</string>
+    <string name="huawei_id_web_tls_error">Không thể xác minh chứng chỉ trang web. Kết nối đã bị chặn. Hãy thử lại sau.</string>
+    <string name="huawei_id_web_load_error">Không thể tải trang đăng nhập. Đóng và thử lại hoặc nhập Huawei ID thủ công.</string>
+    <string name="huawei_id_web_clearing">Đang đóng trang đăng nhập và xóa dữ liệu trang web…</string>
+    <string name="connection_channel_name">Kết nối đồng hồ</string>
+    <string name="connection_channel_description">Kết nối Bluetooth cục bộ và truyền mặt đồng hồ</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Pobierz Huawei ID</string>
+    <string name="huawei_id_web_close">Zamknij</string>
+    <string name="huawei_id_web_instruction">Zaloguj się, aby automatycznie pobrać Huawei ID. Strona zostanie zamknięta, a jej dane usunięte.</string>
+    <string name="huawei_id_web_no_download">Ta strona logowania nie pobiera plików. Zaloguj się i poczekaj na pojawienie się Huawei ID.</string>
+    <string name="huawei_id_web_navigation_blocked">Przejście do zewnętrznej aplikacji lub nieoficjalnej strony Huawei zostało zablokowane. Zamknij i spróbuj ponownie lub wprowadź Huawei ID ręcznie.</string>
+    <string name="huawei_id_web_tls_error">Nie udało się zweryfikować certyfikatu strony. Połączenie zostało zablokowane. Spróbuj ponownie później.</string>
+    <string name="huawei_id_web_load_error">Nie można wczytać strony logowania. Zamknij i spróbuj ponownie lub wprowadź Huawei ID ręcznie.</string>
+    <string name="huawei_id_web_clearing">Zamykanie strony logowania i usuwanie danych witryny…</string>
+    <string name="connection_channel_name">Połączenie zegarka</string>
+    <string name="connection_channel_description">Lokalne połączenie Bluetooth i przesyłanie tarcz</string>
+</resources>

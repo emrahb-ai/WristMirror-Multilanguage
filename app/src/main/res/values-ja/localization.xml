@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Huawei ID を取得</string>
+    <string name="huawei_id_web_close">閉じる</string>
+    <string name="huawei_id_web_instruction">ログインして Huawei ID を自動取得してください。ページが閉じられ、ウェブサイトデータが消去されます。</string>
+    <string name="huawei_id_web_no_download">このログインページではファイルはダウンロードされません。ログインして Huawei ID が表示されるまでお待ちください。</string>
+    <string name="huawei_id_web_navigation_blocked">外部アプリまたは非公式 Huawei ページへの移動をブロックしました。閉じて再試行するか、Huawei ID を手動入力してください。</string>
+    <string name="huawei_id_web_tls_error">ウェブサイトの証明書を確認できませんでした。接続をブロックしました。後で再試行してください。</string>
+    <string name="huawei_id_web_load_error">ログインページを読み込めません。閉じて再試行するか、Huawei ID を手動入力してください。</string>
+    <string name="huawei_id_web_clearing">ログインページを閉じ、ウェブサイトデータを消去中…</string>
+    <string name="connection_channel_name">ウォッチ接続</string>
+    <string name="connection_channel_description">ローカル Bluetooth 接続と文字盤転送</string>
+</resources>

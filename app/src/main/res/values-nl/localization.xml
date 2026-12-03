@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Huawei ID ophalen</string>
+    <string name="huawei_id_web_close">Sluiten</string>
+    <string name="huawei_id_web_instruction">Meld je aan om je Huawei ID automatisch op te halen. De pagina wordt gesloten en de websitegegevens worden gewist.</string>
+    <string name="huawei_id_web_no_download">Deze aanmeldpagina downloadt geen bestanden. Meld je aan en wacht totdat je Huawei ID verschijnt.</string>
+    <string name="huawei_id_web_navigation_blocked">Navigatie naar een externe app of een onofficiële Huawei-pagina is geblokkeerd. Sluit en probeer opnieuw of voer je Huawei ID handmatig in.</string>
+    <string name="huawei_id_web_tls_error">Het websitecertificaat kon niet worden geverifieerd. De verbinding is geblokkeerd. Probeer het later opnieuw.</string>
+    <string name="huawei_id_web_load_error">De aanmeldpagina kan niet worden geladen. Sluit en probeer opnieuw of voer je Huawei ID handmatig in.</string>
+    <string name="huawei_id_web_clearing">Aanmeldpagina sluiten en websitegegevens wissen…</string>
+    <string name="connection_channel_name">Horlogeverbinding</string>
+    <string name="connection_channel_description">Lokale Bluetooth-verbinding en overdracht van wijzerplaten</string>
+</resources>

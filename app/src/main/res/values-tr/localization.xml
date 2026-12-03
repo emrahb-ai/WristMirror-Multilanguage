@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="huawei_id_web_title">Huawei ID\'yi al</string>
+    <string name="huawei_id_web_close">Kapat</string>
+    <string name="huawei_id_web_instruction">Huawei ID\'nizi otomatik almak için giriş yapın. Sayfa kapanacak ve site verileri temizlenecek.</string>
+    <string name="huawei_id_web_no_download">Bu giriş sayfası dosya indirmez. Giriş yapın ve Huawei ID\'nizin görünmesini bekleyin.</string>
+    <string name="huawei_id_web_navigation_blocked">Harici uygulamaya veya resmî olmayan Huawei sayfasına geçiş engellendi. Kapatıp yeniden deneyin veya Huawei ID\'nizi elle girin.</string>
+    <string name="huawei_id_web_tls_error">Site sertifikası doğrulanamadı. Bağlantı engellendi. Daha sonra yeniden deneyin.</string>
+    <string name="huawei_id_web_load_error">Giriş sayfası yüklenemedi. Kapatıp yeniden deneyin veya Huawei ID\'nizi elle girin.</string>
+    <string name="huawei_id_web_clearing">Giriş sayfası kapatılıyor ve site verileri temizleniyor…</string>
+    <string name="connection_channel_name">Saat bağlantısı</string>
+    <string name="connection_channel_description">Yerel Bluetooth bağlantısı ve kadran aktarımı</string>
+</resources>

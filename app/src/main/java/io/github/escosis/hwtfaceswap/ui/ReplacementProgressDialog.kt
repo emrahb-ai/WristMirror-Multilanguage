@@ -58,20 +58,20 @@ internal fun replacementDialogSucceeded(info: ReplacementDialogInfo): Boolean =
     }
 
 internal fun operationDialogTitle(info: ReplacementDialogInfo): String = when(info.operation.kind) {
-    "direct_install" -> "Install watch face"
-    "deletion" -> "Delete watch face"
-    "activation" -> "Apply watch face"
-    else -> "Replace watch face"
+    "direct_install" -> uiLabel("Install watch face")
+    "deletion" -> uiLabel("Delete watch face")
+    "activation" -> uiLabel("Apply watch face")
+    else -> uiLabel("Replace watch face")
 }
 
 internal fun operationDialogStatusText(info: ReplacementDialogInfo): String = when {
     info.operation.kind == "direct_install" && info.operation.stage == "COMPLETED" && !info.operation.active && !info.operation.failed ->
         if (info.operation.detail.startsWith("Client installation process finished")) info.operation.detail
         else io.github.escosis.hwtfaceswap.protocol.DirectInstallState.completionNotice(info.operation.detail)
-    replacementDialogSucceeded(info) -> when(info.operation.kind) { "direct_install" -> "Watch face installed"; "deletion" -> "Watch face deleted"; "activation" -> "Watch face applied"; else -> "Watch face replaced" }
-    info.operation.stage == "CANCELLED" -> when(info.operation.kind) { "direct_install" -> "Installation cancelled"; "deletion" -> "Deletion cancelled"; "activation" -> "Apply cancelled"; else -> "Replacement cancelled" }
+    replacementDialogSucceeded(info) -> when(info.operation.kind) { "direct_install" -> uiLabel("Watch face installed"); "deletion" -> uiLabel("Watch face deleted"); "activation" -> uiLabel("Watch face applied"); else -> uiLabel("Watch face replaced") }
+    info.operation.stage == "CANCELLED" -> when(info.operation.kind) { "direct_install" -> uiLabel("Installation cancelled"); "deletion" -> uiLabel("Deletion cancelled"); "activation" -> uiLabel("Apply cancelled"); else -> uiLabel("Replacement cancelled") }
     else -> info.operation.detail.ifBlank { info.operation.stage.ifBlank {
-        when(info.operation.kind) { "deletion" -> "Waiting for deletion status"; "activation" -> "Waiting for apply status"; else -> "Waiting for replacement status" }
+        when(info.operation.kind) { "deletion" -> uiLabel("Waiting for deletion status"); "activation" -> uiLabel("Waiting for apply status"); else -> uiLabel("Waiting for replacement status") }
     } }
 }
 
@@ -119,7 +119,7 @@ internal fun ReplacementProgressDialog(state: AppUiState, actions: AppActions) {
                     Text(operationDialogTitle(info), style = MiuixTheme.textStyles.title4, fontWeight = FontWeight.Medium)
                     if (info.title.isNotBlank()) Text(info.title.uiText(), style = MiuixTheme.textStyles.body1, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if ((info.operation.kind == "replacement" || info.operation.kind == "direct_install") && info.fileName.isNotBlank()) Text(
-                        "HWT file: ${info.fileName.uiText()}", style = MiuixTheme.textStyles.body2,
+                        "${faceLabel("HWT file: ")}${info.fileName.uiText()}", style = MiuixTheme.textStyles.body2,
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
@@ -146,7 +146,7 @@ internal fun ReplacementProgressDialog(state: AppUiState, actions: AppActions) {
                         if (percent != null) MutedText("$percent%")
                     } else {
                         Spacer(Modifier.height(2.dp))
-                        ActionButton("Close", ::dismiss, Modifier.fillMaxWidth(), primary = true)
+                        ActionButton(uiLabel("Close"), ::dismiss, Modifier.fillMaxWidth(), primary = true)
                     }
                 }
             }
