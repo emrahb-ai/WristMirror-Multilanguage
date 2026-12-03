@@ -4,7 +4,7 @@ import io.github.escosis.hwtfaceswap.protocol.PayloadKinds
 
 // Presentation only. Never change watch-face IDs, file names, payload kinds or action policy.
 internal fun faceLabel(english: String): String =
-    if (LanguagePreference.current == AppLanguage.TURKISH) faceLabels[english] ?: uiLabel(english) else english
+    if (LanguagePreference.current == AppLanguage.TURKISH) faceLabels[english] ?: uiLabel(english) else uiLabel(english)
 
 private val faceLabels = mapOf(
     "HWT file:" to "HWT dosyası:",
@@ -54,9 +54,15 @@ private val faceLabels = mapOf(
 )
 
 internal fun faceFormat(kinds: List<String>): String {
-    if (LanguagePreference.current != AppLanguage.TURKISH) return PayloadKinds.displayFormat(kinds)
+    if (LanguagePreference.current == AppLanguage.ENGLISH) return PayloadKinds.displayFormat(kinds)
     val bin = PayloadKinds.BIN in kinds
     val xml = PayloadKinds.CONTAINER in kinds || PayloadKinds.STRIPPED in kinds
+    if (LanguagePreference.current != AppLanguage.TURKISH) return faceLabel(when {
+        bin && xml -> "Compatible format"
+        bin -> "BIN format"
+        xml -> "XML format"
+        else -> "No usable watch face format recognized"
+    })
     return when {
         bin && xml -> "Uyumlu biçim"
         bin -> "BIN biçimi"
@@ -66,9 +72,15 @@ internal fun faceFormat(kinds: List<String>): String {
 }
 
 internal fun faceFormatNote(kinds: List<String>): String {
-    if (LanguagePreference.current != AppLanguage.TURKISH) return PayloadKinds.formatNote(kinds)
+    if (LanguagePreference.current == AppLanguage.ENGLISH) return PayloadKinds.formatNote(kinds)
     val bin = PayloadKinds.BIN in kinds
     val xml = PayloadKinds.CONTAINER in kinds || PayloadKinds.STRIPPED in kinds
+    if (LanguagePreference.current != AppLanguage.TURKISH) return additionalLabel(when {
+        bin && xml -> "format.note.compatible"
+        bin -> "format.note.bin"
+        xml -> "format.note.xml"
+        else -> "format.note.unknown"
+    }) ?: PayloadKinds.formatNote(kinds)
     return when {
         bin && xml -> "Uyumlu biçim, WATCH serisinin tam işlevli modunda doğrudan kurulumu (değiştirme değil); güç tasarrufu modunda ve GT/FIT serilerinde ise doğrudan kurulumu (6.0.0.32 öncesi) ve değiştirmeyi destekler."
         bin -> "BIN biçimi yalnızca WATCH serisinin güç tasarrufu modunda ve GT/FIT serilerinde doğrudan kurulumu (6.0.0.32 öncesi) ve değiştirmeyi destekler. WATCH serisinin tam işlevli modunu desteklemez."

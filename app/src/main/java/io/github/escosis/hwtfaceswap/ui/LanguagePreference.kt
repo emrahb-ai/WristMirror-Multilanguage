@@ -7,7 +7,8 @@ import androidx.compose.runtime.setValue
 import io.github.escosis.hwtfaceswap.AppUiState
 
 internal enum class AppLanguage(val code: String, val displayName: String) {
-    ENGLISH("en", "English"), TURKISH("tr", "Türkçe");
+    ENGLISH("en", "English"), TURKISH("tr", "Türkçe"),
+    GERMAN("de", "Deutsch"), FRENCH("fr", "Français"), SPANISH("es", "Español");
 
     companion object {
         fun fromCode(code: String?): AppLanguage = entries.firstOrNull { it.code == code } ?: ENGLISH
@@ -40,7 +41,8 @@ internal fun canChangeLanguage(state: AppUiState): Boolean =
 
 /** Presentation strings only. Never use for resource IDs, protocol state or input data. */
 internal fun uiLabel(english: String): String =
-    if (LanguagePreference.current == AppLanguage.TURKISH) turkishLabels[english] ?: english else english
+    if (LanguagePreference.current == AppLanguage.TURKISH) turkishLabels[english] ?: english
+    else additionalLabel(english) ?: english
 
 private val turkishLabels = mapOf(
     "A device is awaiting unpairing verification. Complete the check below first." to "Bir cihazın eşleştirme kaldırma doğrulaması bekleniyor. Önce aşağıdaki kontrolü tamamlayın.",
