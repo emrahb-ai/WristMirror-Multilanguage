@@ -10,7 +10,8 @@ internal enum class AppLanguage(val code: String, val displayName: String) {
     ENGLISH("en", "English"), TURKISH("tr", "Türkçe"),
     GERMAN("de", "Deutsch"), FRENCH("fr", "Français"), SPANISH("es", "Español"),
     ITALIAN("it", "Italiano"), PORTUGUESE("pt", "Português"), RUSSIAN("ru", "Русский"), CHINESE("zh-CN", "简体中文"),
-    POLISH("pl", "Polski"), DUTCH("nl", "Nederlands"), JAPANESE("ja", "日本語");
+    POLISH("pl", "Polski"), DUTCH("nl", "Nederlands"), JAPANESE("ja", "日本語"),
+    KOREAN("ko", "한국어"), ARABIC("ar", "العربية"), INDONESIAN("id", "Bahasa Indonesia"), VIETNAMESE("vi", "Tiếng Việt");
 
     companion object {
         fun fromCode(code: String?): AppLanguage = entries.firstOrNull { it.code == code } ?: ENGLISH
