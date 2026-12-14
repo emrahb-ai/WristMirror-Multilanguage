@@ -348,8 +348,12 @@ class WatchViewModel(application: Application) : AndroidViewModel(application), 
             credentialEpoch = s.epoch
             restoreHuaweiId(address)
         }
-        val faces = s.faces.map { f -> FaceItem(f.id, f.version, f.type ?: 0, f.expandType, s.names["${f.id}_${f.version}"],
-            FacePolicy.current(f), FacePolicy.eligible(f), FacePolicy.kind(f), activatable = FacePolicy.canActivate(f)) }
+        val faces = s.faces.map { f ->
+            val unique = runtime.watchfaces.targetIdUnique(s.epoch, f.id)
+            FaceItem(f.id, f.version, f.type ?: 0, f.expandType, s.names["${f.id}_${f.version}"],
+                FacePolicy.current(f), unique && FacePolicy.eligible(f), FacePolicy.kind(f),
+                activatable = unique && FacePolicy.canActivate(f))
+        }
         val queuedStart = startingOperation
         val replacement = replacementDialog(s)
         val deletion = deletionDialog(s)
@@ -863,6 +867,7 @@ class WatchViewModel(application: Application) : AndroidViewModel(application), 
         if(runtime.watchfaces.reconnectRequired(target.epoch)) throw Core.Fault("RECONNECT_AFTER_UNCERTAIN_FILE_RESULT")
         val fresh = if(deletionFresh) runtime.watchfaces.deletionListFresh(target.epoch) else runtime.watchfaces.replacementListFresh(target.epoch)
         if(!snapshot.listReady || !fresh) throw Core.Fault("FRESH_DEVICE_LIST_REQUIRED")
+        if(!runtime.watchfaces.targetIdUnique(target.epoch, target.rendered.id)) throw Core.Fault("SELECTED_ID_NOT_UNIQUE")
         val actual = snapshot.faces.filter { it.id == target.rendered.id }.singleOrNull() ?: throw Core.Fault("SELECTED_ID_NOT_UNIQUE")
         if(!matchesRow(target.rendered, actual)) throw Core.Fault("SELECTED_FACE_CHANGED")
         return actual to snapshot
@@ -1015,12 +1020,14 @@ class WatchViewModel(application: Application) : AndroidViewModel(application), 
         try {
             validate()
             val random = java.security.SecureRandom()
-            val id = DirectInstallTargetPolicy.allocate(snapshot.faces.map { it.id }) { random.nextInt(DirectInstallTargetPolicy.MAX_SAFE_ID) + 1 }
+            val occupied = runtime.watchfaces.occupiedFaceIds(epoch) ?: throw Core.Fault("FRESH_DEVICE_LIST_REQUIRED")
+            val id = DirectInstallTargetPolicy.allocate(occupied) { random.nextInt(DirectInstallTargetPolicy.MAX_SAFE_ID) + 1 }
                 ?: throw Core.Fault("DIRECT_INSTALL_ID_UNAVAILABLE")
             val filename = ui.source?.fileName ?: imported.title
             prompt("direct_install", "Install watch face directly?", "$filename\nFormat: ${PayloadKinds.displayFormat(ui.source?.detectedPayloadKinds ?: listOf(payloadKind))}\nPayload: ${PayloadKinds.detail(payloadKind)}\nTransfer size: ${payload.size} B\n\nConfirm the target is a WATCH series device in full-featured mode, or another series/mode with firmware earlier than 6.0.0.32.", false, "Install", {
                 validate()
-                if(runtime.snapshot().faces.any { DirectInstallTargetPolicy.sameNumericId(it.id, id) }) throw Core.Fault("DIRECT_INSTALL_ID_CONFLICT")
+                val currentIds = runtime.watchfaces.occupiedFaceIds(epoch) ?: throw Core.Fault("FRESH_DEVICE_LIST_REQUIRED")
+                if(currentIds.any { DirectInstallTargetPolicy.sameNumericId(it, id) }) throw Core.Fault("DIRECT_INSTALL_ID_CONFLICT")
                 val request = runtime.watchfaces.newDirectInstallRequest(id, DirectInstallTargetPolicy.VERSION, epoch)
                 if(!runtime.openReplacementDialog(request, imported.title, filename)) throw Core.Fault("WATCHFACE_OPERATION_BUSY")
                 fileOnlyPreview = true
