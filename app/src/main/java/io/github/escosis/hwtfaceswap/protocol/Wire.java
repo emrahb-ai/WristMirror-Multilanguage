@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 
 /** 独立处理原生运动健康 TLV 数据体与观察；不含 Android、厂商调用、帧封装、加密或 app-ID 猜测。 */
 public final class Wire {
@@ -172,7 +174,12 @@ public final class Wire {
         return readFaces(fields, false).faces;
     }
 
-    /** Partial rows are display-only observations, never a complete device inventory. */
+    /** Numeric aliases collide; opaque extended IDs remain exact and are never rewritten on the wire. */
+    public static String resourceIdKey(String id) {
+        return id != null && id.matches("[0-9]+") ? id.replaceFirst("^0+(?!$)", "") : id;
+    }
+
+    /** A partial row is never a command target, but its known ID still occupies inventory. */
     public static final class FaceListObservation {
         public final List<TlvView.Face> faces;
         public final List<IncompleteFace> incompleteEntries;
@@ -183,7 +190,50 @@ public final class Wire {
             this.extendedIdRows = extendedIdRows;
             this.unknownEntries = unknownEntries;
         }
-        public boolean complete() { return incompleteEntries.isEmpty() && (extendedIdRows == 0 || unknownEntries == 0); }
+        public boolean complete() { return incompleteEntries.isEmpty() && unknownEntries == 0; }
+
+        /** Null means the inventory cannot safely be used for target selection or ID allocation. */
+        public Set<String> partialInventoryIds() {
+            if (unknownEntries != 0 || hasOverlongText()) return null;
+            Set<String> ids = new HashSet<>();
+            for (TlvView.Face face : faces) {
+                if (!observedFace(face)) return null;
+                ids.add(resourceIdKey(face.id));
+            }
+            for (IncompleteFace entry : incompleteEntries) {
+                if (entry.observedId == null || entry.missingId) return null;
+                ids.add(resourceIdKey(entry.observedId));
+            }
+            return Collections.unmodifiableSet(ids);
+        }
+
+        public Set<String> ambiguousIds() {
+            Set<String> seen = new HashSet<>(), duplicates = new HashSet<>();
+            for (TlvView.Face face : faces) {
+                String key = resourceIdKey(face.id);
+                if (!seen.add(key)) duplicates.add(key);
+            }
+            for (IncompleteFace entry : incompleteEntries) {
+                if (entry.observedId == null) continue;
+                String key = resourceIdKey(entry.observedId);
+                if (!seen.add(key)) duplicates.add(key);
+            }
+            return Collections.unmodifiableSet(duplicates);
+        }
+
+        public boolean incompleteTarget(String id) {
+            String key = resourceIdKey(id);
+            for (IncompleteFace entry : incompleteEntries)
+                if (key != null && key.equals(resourceIdKey(entry.observedId))) return true;
+            return false;
+        }
+
+        /** A missing type can hide another current marker; do not infer that it is inactive. */
+        public boolean incompleteCurrentPossible() {
+            for (IncompleteFace entry : incompleteEntries)
+                if (entry.observedType == null || (entry.observedType & FacePolicy.CURRENT) != 0) return true;
+            return false;
+        }
         public boolean hasOverlongText() {
             for (IncompleteFace entry : incompleteEntries) if (entry.overlongText()) return true;
             return false;
