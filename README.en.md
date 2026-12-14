@@ -1,4 +1,4 @@
-# WristMirror Multilingual — v1.2.2
+# WristMirror Multilingual — v1.2.3
 
 [Türkçe](README.md) · [Upstream project](https://github.com/Escosis/WristMirror) · [Original Chinese documentation](README.upstream.zh.md)
 
@@ -13,6 +13,16 @@ An independent Android localization of WristMirror 1.2.1 with **16 in-app langua
 English · Türkçe · Deutsch · Français · Español · Italiano · Português · Русский · 简体中文 · Polski · Nederlands · 日本語 · 한국어 · العربية · Bahasa Indonesia · Tiếng Việt
 
 Select a language under Settings → App language. On first use, a supported system language is selected automatically; saved preferences are preserved.
+
+## What's new in v1.2.3
+
+- Reserve known IDs from incomplete watch-face rows; reject inventories with unidentified resources for device operations.
+- Block replacement, deletion and activation for duplicate or numerically equivalent IDs without blocking unrelated unique targets.
+- Check new direct-install IDs against all accounted occupied IDs, including incomplete rows.
+- Additional post-operation safeguards against ambiguous targets and incomplete current-face information.
+- Retain all 16 language options and add four inventory regression tests.
+
+The project owner reports a successful debug build, unit-test task and real-device validation on the merged functional changes (December 14, 2026). This does not guarantee compatibility on all watches or firmware versions. Rebuild and verify the v1.2.3 distribution APK with the existing signing certificate before publication.
 
 ## What's new in v1.2.2
 
@@ -30,6 +40,6 @@ Compatibility depends on the device, firmware and HWT content. Only use content 
 
 Direct HWT installation on firmware 6.1 and later may behave differently depending on the device model and firmware version. In the project owner's own test on a Huawei Watch GT 6 Pro, replacing an existing watch face was successful. This observation does not guarantee the same result on every device or every firmware version from 6.1 onward. Direct installation and replacement of an existing watch face are distinct operations; a completed transfer alone does not establish successful installation. Verify the result on the watch.
 
-Build with the Gradle wrapper (`gradlew.bat assembleDebug` on Windows) and the SDK / Build Tools versions specified in the project. Set the local SDK path using Android Studio or `local.properties`. The 1.2.2 APK is the project owner's tested debug build. Future in-place updates require the same application ID and signing certificate. No private signing key is included.
+Build with the Gradle wrapper (`gradlew.bat assembleDebug` on Windows) and the SDK / Build Tools versions specified in the project. Set the local SDK path using Android Studio or `local.properties`. The 1.2.2 APK is the project owner's tested debug build. v1.2.3 and future in-place updates require the same application ID and signing certificate. No private signing key is included.
 
 Upstream: [Escosis/WristMirror](https://github.com/Escosis/WristMirror), Apache-2.0. Changes include multilingual localization, language selection and update source. Original copyright and third-party notices remain in [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
